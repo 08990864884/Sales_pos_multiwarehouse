@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8"/>
+    <title>POS Sale Multi Warehouse</title>
+  </head>
+  <body>
+    <section style="font-family: Arial, sans-serif; color: #1f2933; line-height: 1.55;">
+      <div style="text-align: center; margin-bottom: 24px;">
+        <img src="cover.png" alt="POS Sale Multi Warehouse" style="max-width: 100%; border-radius: 8px;"/>
+      </div>
+
+      <h1 style="color: #0f766e;">POS Sale Multi Warehouse</h1>
+      <p>
+        Modul ini menjaga alur pembayaran POS tetap rapi saat sales order mengambil
+        barang dari beberapa gudang. Setiap order line memakai warehouse fulfillment
+        sendiri, route POS sendiri, dan POS picking dibuat dari lokasi stock yang benar.
+      </p>
+
+      <h2>Masalah yang Diselesaikan</h2>
+      <ul>
+        <li>Barang dari beberapa gudang tidak lagi digabung ke satu picking Toko.</li>
+        <li>Route line setelah pembayaran POS tidak lagi kembali ke route delivery.</li>
+        <li>Stock keluar dari gudang yang sesuai dengan sales order line.</li>
+        <li>Workflow cashier dan checker tetap berjalan setelah pembayaran POS.</li>
+      </ul>
+
+      <h2>Setup Utama</h2>
+      <ol>
+        <li>Pastikan modul <strong>sale_cashier_checker</strong> dan <strong>pos_sale_multi_warehouse</strong> aktif.</li>
+        <li>Buat route POS per gudang, misalnya <strong>Toko: POS</strong>, <strong>Basement: POS</strong>.</li>
+        <li>Aktifkan <strong>Selectable on Sales Order Line</strong> pada setiap route POS.</li>
+        <li>Pastikan stock rule route POS mengambil barang dari lokasi stock gudang yang benar.</li>
+        <li>Di POS Config, isi route default POS, misalnya <strong>Toko: POS</strong>.</li>
+      </ol>
+
+      <h2>Alur Kerja</h2>
+      <ol>
+        <li>Sales membuat quotation dan mengaktifkan <strong>Multi Warehouse</strong>.</li>
+        <li>Setiap sales order line diisi <strong>Fulfillment Warehouse</strong>.</li>
+        <li>Sales klik <strong>Send to Cashier</strong>.</li>
+        <li>Cashier menerima pembayaran lewat POS.</li>
+        <li>Sistem mengganti route line ke route POS sesuai warehouse line.</li>
+        <li>Sistem membuat POS picking per warehouse, bukan satu picking gabungan.</li>
+        <li>Checker memeriksa barang dan memvalidasi picking sesuai workflow.</li>
+      </ol>
+
+      <h2>Contoh Hasil</h2>
+      <table style="border-collapse: collapse; width: 100%; margin-bottom: 20px;">
+        <thead>
+          <tr style="background: #e6f4f1;">
+            <th style="border: 1px solid #cbd5e1; padding: 8px; text-align: left;">Warehouse Line</th>
+            <th style="border: 1px solid #cbd5e1; padding: 8px; text-align: left;">Route Setelah POS Paid</th>
+            <th style="border: 1px solid #cbd5e1; padding: 8px; text-align: left;">Picking POS</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td style="border: 1px solid #cbd5e1; padding: 8px;">Toko</td>
+            <td style="border: 1px solid #cbd5e1; padding: 8px;">Toko: POS</td>
+            <td style="border: 1px solid #cbd5e1; padding: 8px;">TKDA/POS/...</td>
+          </tr>
+          <tr>
+            <td style="border: 1px solid #cbd5e1; padding: 8px;">Basement</td>
+            <td style="border: 1px solid #cbd5e1; padding: 8px;">Basement: POS</td>
+            <td style="border: 1px solid #cbd5e1; padding: 8px;">GBDA/POS/...</td>
+          </tr>
+
+        </tbody>
+      </table>
+
+      <h2>Catatan Penting</h2>
+      <p>
+        POS order manual yang tidak berasal dari sales order line akan tetap memakai
+        warehouse POS Config. Split per warehouse berjalan untuk POS line yang punya
+        relasi ke sales order line dan fulfillment warehouse.
+      </p>
+
+ 
+    </section>
+  </body>
+</html>
