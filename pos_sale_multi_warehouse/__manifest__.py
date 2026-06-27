@@ -2,6 +2,7 @@
     "name": "POS Sale Multi Warehouse",
     "version": "16.0.1.0.0",
     "category": "Sales/Point of Sale",
+    "author": "Abdurrachman Basurroh",
     "summary": "Use different warehouses per sales order line paid through POS",
     "description": """
 Split POS stock movements by the warehouse selected on each sales order line.
